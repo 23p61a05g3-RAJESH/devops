@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diffie-Hellman Key Exchange</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        div { margin-bottom: 10px; }
+        input[type="number"], input[type="text"] { width: 200px; padding: 5px; }
+        button { padding: 8px 15px; }
+    </style>
+</head>
+<body>
+    <h1>Diffie-Hellman Key Exchange Simulation</h1>
+
+    <div>
+        <label for="p">Prime Number (p):</label>
+        <input type="number" id="p" value="23">
+    </div>
+    <div>
+        <label for="g">Generator (g):</label>
+        <input type="number" id="g" value="5">
+    </div>
+
+    <h2>Alice</h2>
+    <div>
+        <label for="alicePrivateKey">Alice's Private Key (a):</label>
+        <input type="number" id="alicePrivateKey" value="6">
+        <button onclick="calculateAlicePublicKey()">Calculate Alice's Public Key</button>
+    </div>
+    <div>
+        <label for="alicePublicKey">Alice's Public Key (A):</label>
+        <input type="text" id="alicePublicKey" readonly>
+    </div>
+    <div>
+        <label for="bobPublicKeyForAlice">Bob's Public Key (B) for Alice:</label>
+        <input type="number" id="bobPublicKeyForAlice">
+        <button onclick="calculateAliceSharedSecret()">Calculate Alice's Shared Secret</button>
+    </div>
+    <div>
+        <label for="aliceSharedSecret">Alice's Shared Secret (S):</label>
+        <input type="text" id="aliceSharedSecret" readonly>
+    </div>
+
+    <h2>Bob</h2>
+    <div>
+        <label for="bobPrivateKey">Bob's Private Key (b):</label>
+        <input type="number" id="bobPrivateKey" value="15">
+        <button onclick="calculateBobPublicKey()">Calculate Bob's Public Key</button>
+    </div>
+    <div>
+        <label for="bobPublicKey">Bob's Public Key (B):</label>
+        <input type="text" id="bobPublicKey" readonly>
+    </div>
+    <div>
+        <label for="alicePublicKeyForBob">Alice's Public Key (A) for Bob:</label>
+        <input type="number" id="alicePublicKeyForBob">
+        <button onclick="calculateBobSharedSecret()">Calculate Bob's Shared Secret</button>
+    </div>
+    <div>
+        <label for="bobSharedSecret">Bob's Shared Secret (S):</label>
+        <input type="text" id="bobSharedSecret" readonly>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
